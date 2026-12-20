@@ -1,0 +1,74 @@
+{
+  "name": "Neon Overdrive Pack",
+  "version": "1.0.0",
+  "author": "nanyun818",
+  "description": "Adds Crystal Leech hostiles, the craftable Plasma Lance gadget, and a Blackmarket Firmware Relay event.",
+  "items": [
+    {
+      "id": "plasma_lance",
+      "name": "Plasma Lance",
+      "kind": "gadget",
+      "glyph": "|",
+      "color": "#ec4899",
+      "description": "Fires an overcharged 18 DMG beam at the nearest visible threat (range 7) and shreds 8 Shield.",
+      "damage": 18,
+      "range_tiles": 7,
+      "shield_shred": 8,
+      "flavor": "Illegal shipyard cutter tuned to slice sentinel plating clean in half."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "craft_plasma_lance",
+      "result_item_id": "plasma_lance",
+      "ingredients": {
+        "optic_lens": 1,
+        "cipher_core": 1,
+        "capacitor": 1
+      },
+      "summary": "18 Ranged DMG + 8 Shield Shred"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "crystal_leech",
+      "name": "Crystal Leech",
+      "kind": "custom",
+      "glyph": "L",
+      "color": "#ec4899",
+      "max_hp": 15,
+      "shield": 4,
+      "attack": 6,
+      "defense": 0,
+      "vision_range": 7,
+      "attack_range": 1,
+      "xp_value": 24,
+      "drop_table": ["optic_lens", "cipher_core"],
+      "min_depth": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "blackmarket_uplink",
+      "title": "BLACKMARKET FIRMWARE NODE",
+      "transmission": "An illicit smuggling relay offers a pre-charged Plasma Lance in exchange for telemetry noise.",
+      "options": [
+        {
+          "id": "take_lance",
+          "label": "Download Plasma Lance",
+          "description": "Acquire a Plasma Lance immediately (+30 Score).",
+          "grant_items": ["plasma_lance"],
+          "score_delta": 30
+        },
+        {
+          "id": "fortify_rig",
+          "label": "Patch Tactical Rig",
+          "description": "Restore +10 HP and +8 Shield.",
+          "hp_delta": 10,
+          "shield_delta": 8,
+          "score_delta": 20
+        }
+      ]
+    }
+  ]
+}

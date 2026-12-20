@@ -1,0 +1,44 @@
+name = "Cipher Vault Expansion"
+version = "1.0.0"
+author = "nanyun818"
+description = "Compact TOML mod pack adding a Nanite Surge Injector recipe and a hidden Vault Relay."
+
+[[items]]
+id = "nanite_surge"
+name = "Nanite Surge"
+kind = "consumable"
+glyph = "%"
+color = "#10b981"
+description = "Restores 12 HP, +8 Shield, and +6 Signal Energy."
+heal_hp = 12
+gain_shield = 8
+gain_energy = 6
+
+[[recipes]]
+id = "craft_nanite_surge"
+result_item_id = "nanite_surge"
+summary = "+12 HP / +8 SHD / +6 ENG"
+
+[recipes.ingredients]
+nano_paste = 1
+shield_coil = 1
+
+[[events]]
+id = "cipher_cache_relay"
+title = "SUB-NET CIPHER CACHE"
+transmission = "A dormant archival node offers emergency nanite gel or full floor telemetry."
+
+[[events.options]]
+id = "claim_nanites"
+label = "Extract Nanite Surge"
+description = "Gain 1 Nanite Surge injector (+25 Score)."
+grant_items = ["nanite_surge"]
+score_delta = 25
+
+[[events.options]]
+id = "scan_floor"
+label = "Full Radar Sweep"
+description = "Reveal the whole floor map and gain +6 Energy."
+reveal_map = true
+energy_delta = 6
+score_delta = 20
